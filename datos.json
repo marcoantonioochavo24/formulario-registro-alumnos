@@ -1,0 +1,122 @@
+{
+  "lenguas": [
+    "Español",
+    "Catalán", 
+    "Inglés",
+    "Francés",
+    "Alemán",
+    "Italiano",
+    "Portugués",
+    "Chino",
+    "Árabe",
+    "Ruso"
+  ],
+  "idiomas": [
+    "Español",
+    "Catalán",
+    "Euskera",
+    "Gallego",
+    "Inglés",
+    "Francés",
+    "Alemán",
+    "Italiano",
+    "Portugués",
+    "Chino",
+    "Japonés",
+    "Árabe",
+    "Ruso",
+    "Coreano"
+  ],
+  "profesiones": [
+    "Ingeniero/a",
+    "Médico/a",
+    "Profesor/a",
+    "Abogado/a",
+    "Comercial",
+    "Funcionario/a",
+    "Empresario/a",
+    "Autónomo/a",
+    "Administrativo/a",
+    "Desempleado/a",
+    "Jubilado/a",
+    "Otros"
+  ],
+  "nivelesEstudio": [
+    "Educación Infantil",
+    "Educación Primaria",
+    "ESO",
+    "Bachillerato",
+    "Formación Profesional Grado Medio",
+    "Formación Profesional Grado Superior",
+    "Universidad - Grado",
+    "Universidad - Máster",
+    "Doctorado"
+  ],
+  "alergias": [
+    "Ninguna",
+    "Polen",
+    "Ácaros del polvo",
+    "Animales (perros/gatos)",
+    "Frutos secos",
+    "Lácteos",
+    "Gluten",
+    "Huevos",
+    "Marisco",
+    "Medicamentos (penicilina)",
+    "Picaduras de insectos",
+    "Otras"
+  ],
+  "paises": {
+    "España": {
+      "Barcelona": ["Barcelona ciudad", "Badalona", "Sabadell", "Terrassa", "L'Hospitalet de Llobregat", "Mataró"],
+      "Madrid": ["Madrid ciudad", "Alcalá de Henares", "Móstoles", "Fuenlabrada", "Leganés", "Getafe"],
+      "Valencia": ["Valencia ciudad", "Gandía", "Torrent", "Paterna", "Sagunto"],
+      "Sevilla": ["Sevilla ciudad", "Dos Hermanas", "Alcalá de Guadaíra"],
+      "Málaga": ["Málaga ciudad", "Marbella", "Torremolinos"]
+    },
+    "Francia": {
+      "París": ["París ciudad", "Versalles", "Saint-Denis", "Nanterre"],
+      "Lyon": ["Lyon ciudad", "Villeurbanne"],
+      "Marsella": ["Marsella ciudad", "Aix-en-Provence"]
+    },
+    "Italia": {
+      "Roma": ["Roma ciudad", "Ostia", "Tivoli"],
+      "Milán": ["Milán ciudad", "Monza", "Bergamo"],
+      "Nápoles": ["Nápoles ciudad", "Pompeya"]
+    },
+    "Portugal": {
+      "Lisboa": ["Lisboa ciudad", "Cascais", "Sintra"],
+      "Oporto": ["Oporto ciudad", "Vila Nova de Gaia"]
+    },
+    "Alemania": {
+      "Berlín": ["Berlín ciudad", "Potsdam"],
+      "Múnich": ["Múnich ciudad", "Augsburgo"],
+      "Hamburgo": ["Hamburgo ciudad", "Lübeck"]
+    }
+  },
+  "ciudadesNacimiento": [
+    "Madrid",
+    "Barcelona", 
+    "Valencia",
+    "Sevilla",
+    "Zaragoza",
+    "Málaga",
+    "Murcia",
+    "Palma",
+    "Bilbao",
+    "Alicante",
+    "Córdoba",
+    "Valladolid",
+    "Granada",
+    "Santander",
+    "San Sebastián",
+    "París",
+    "Lyon",
+    "Roma",
+    "Milán",
+    "Lisboa",
+    "Londres",
+    "Berlín",
+    "Otras"
+  ]
+}

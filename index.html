@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Registro - Alumnos y Familiares</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- mis estilos -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2>Formulario de Registro de Alumnos</h2>
+            <p class="text-muted">Completa todos los campos obligatorios marcados con *</p>
+        </div>
+        
+        <form id="formularioRegistro" novalidate>
+            
+            <!-- seccion datos del alumno -->
+            <h3>Datos del Alumno</h3>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="nombre" class="form-label">Nombre *</label>
+                    <input type="text" class="form-control" id="nombre" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="apellidos" class="form-label">Apellidos *</label>
+                    <input type="text" class="form-control" id="apellidos" required>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="nif" class="form-label">NIF *</label>
+                    <input type="text" class="form-control" id="nif" maxlength="9" placeholder="12345678A" required>
+                    <small class="form-text">Formato: 8 números + letra</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="lenguaMaterna" class="form-label">Lengua Materna *</label>
+                    <select class="form-select lengua-materna" id="lenguaMaterna" required>
+                        <option value="">Cargando...</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="idiomasConocidos" class="form-label">Idiomas Conocidos *</label>
+                <select class="form-select idiomas-conocidos" id="idiomasConocidos" multiple required size="5">
+                    <option value="">Cargando...</option>
+                </select>
+                <small class="form-text">Mantén presionado Ctrl (Cmd en Mac) para seleccionar varios</small>
+            </div>
+            
+            <!-- seccion familiares -->
+            <h3>Familiares Asociados</h3>
+            <p class="text-muted">Debe haber al menos un familiar asociado</p>
+            
+            <div id="familiares-container">
+                <!-- familiar inicial -->
+                <div class="familiar-item border p-3 mb-3" id="familiar-1">
+                    <h5>Familiar 1</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombre *</label>
+                            <input type="text" class="form-control familiar-nombre" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellidos *</label>
+                            <input type="text" class="form-control familiar-apellidos" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">NIF *</label>
+                            <input type="text" class="form-control familiar-nif" required maxlength="9">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Profesión *</label>
+                            <select class="form-select profesion" required>
+                                <option value="">Cargando...</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ciudad de nacimiento *</label>
+                            <select class="form-select ciudad-nacimiento" required>
+                                <option value="">Cargando...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Lengua materna *</label>
+                            <select class="form-select lengua-materna" required>
+                                <option value="">Cargando...</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Idiomas conocidos *</label>
+                        <select class="form-select idiomas-conocidos" multiple required size="4">
+                            <option value="">Cargando...</option>
+                        </select>
+                        <small class="form-text">Mantén Ctrl para seleccionar varios</small>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" class="btn btn-success" id="btnAgregarFamiliar">
+                + Añadir otro familiar
+            </button>
+            
+            <!-- seccion direccion -->
+            <h3>Dirección Actual</h3>
+            
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="pais" class="form-label">País *</label>
+                    <select class="form-select" id="pais" required>
+                        <option value="">Cargando...</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="ciudad" class="form-label">Ciudad *</label>
+                    <select class="form-select" id="ciudad" required disabled>
+                        <option value="">Primero selecciona país...</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="poblacion" class="form-label">Población *</label>
+                    <select class="form-select" id="poblacion" required disabled>
+                        <option value="">Primero selecciona ciudad...</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    <label for="direccionCompleta" class="form-label">Dirección Completa *</label>
+                    <input type="text" class="form-control" id="direccionCompleta" placeholder="Calle, número, piso..." required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="codigoPostal" class="form-label">Código Postal *</label>
+                    <input type="text" class="form-control" id="codigoPostal" maxlength="5" placeholder="28001" required>
+                </div>
+            </div>
+            
+            <!-- seccion datos academicos -->
+            <h3>Datos Académicos</h3>
+            
+            <div class="mb-3">
+                <label for="colegioProcedencia" class="form-label">Colegio de Procedencia *</label>
+                <input type="text" class="form-control" id="colegioProcedencia" required>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="nivelAlcanzado" class="form-label">Nivel de Estudios Alcanzado *</label>
+                    <select class="form-select" id="nivelAlcanzado" required>
+                        <option value="">Cargando...</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="nivelSolicitado" class="form-label">Nivel de Estudio Solicitado *</label>
+                    <select class="form-select" id="nivelSolicitado" required>
+                        <option value="">Cargando...</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="idiomasEstudiados" class="form-label">Idiomas Estudiados *</label>
+                <select class="form-select idiomas-conocidos" id="idiomasEstudiados" multiple required size="5">
+                    <option value="">Cargando...</option>
+                </select>
+                <small class="form-text">Mantén Ctrl para seleccionar varios</small>
+            </div>
+            
+            <!-- seccion info medica -->
+            <h3>Información Médica</h3>
+            <p class="text-muted">Campos opcionales</p>
+            
+            <div class="mb-3">
+                <label for="alergias" class="form-label">Alergias</label>
+                <select class="form-select" id="alergias" multiple size="5">
+                    <option value="">Cargando...</option>
+                </select>
+                <small class="form-text">Opcional - Mantén Ctrl para seleccionar varias</small>
+            </div>
+            
+            <div class="mb-3">
+                <label for="medicacion" class="form-label">Medicación Actual</label>
+                <textarea class="form-control" id="medicacion" rows="3" placeholder="Describe la medicación que toma actualmente (opcional)"></textarea>
+            </div>
+            
+            <!-- boton enviar -->
+            <div class="btn-container">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    Enviar Registro
+                </button>
+            </div>
+            
+        </form>
+    </div>
+    
+    <!-- modal resumen -->
+    <div class="modal fade" id="modalResumen" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Resumen del Registro</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalResumenBody">
+                    <!-- aqui se carga el resumen -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Editar</button>
+                    <button type="button" class="btn btn-success" onclick="confirmarRegistro()">Confirmar Registro</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- mis scripts -->
+    <script src="js/alumno.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/cargarDatos.js"></script>
+    <script src="js/formulario.js"></script>
+
+    <footer class="footer-pro">
+    Marco Antonio Ochavo Fernández <span>/</span> Formulario Registro
+    </footer>
+
+
+</body>
+</html>
